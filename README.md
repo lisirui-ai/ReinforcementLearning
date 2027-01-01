@@ -341,7 +341,7 @@ ReinforcementLearning/
 
 > **学习顺序建议**
 >
-> 建议按编号顺序学习：每个系列先阅读笔记，再运行配套 Notebook。**01 至 03 是理论基础，04 与 05 分别代表价值方法和策略方法两条路线，06 在 05 的基础上进一步走向大模型强化学习。**
+> 建议按编号顺序学习：每个系列先阅读笔记，再运行配套 Notebook。**01 至 03 是理论基础与表格方法，04 和 05 分别从价值函数近似和策略梯度两个方向展开，06 在 05 的基础上进一步走向大模型强化学习。**
 
 ---
 
@@ -371,7 +371,7 @@ ReinforcementLearning/
 | `ipython` | 9.14.0 | Notebook 输出清理与视频展示 |
 | `jupyter` | 1.1.1 | 运行 Notebook |
 
-> **Notebook 06.3** · Linux + NVIDIA GPU · Python 3.10.12
+> **Notebook 06.3** · NVIDIA GPU · Python 3.10.12
 >
 > ---
 
