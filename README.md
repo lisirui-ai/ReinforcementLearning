@@ -55,49 +55,49 @@
 ```
 ReinforcementLearning/
 ├── 📄 01.ModelBased_ValueAndBellman.md              # 笔记（一）：有模型方法
-├── 🐍 01.1.ModelBased_Env_GridWorld.py              # 网格世界 v1（确定性策略）
-├── 📓 01.2.ModelBased_ValueIteration.ipynb          # 值迭代
-├── 📓 01.3.ModelBased_PolicyIteration.ipynb         # 策略迭代与截断策略评估
+├── 🐍 01.1.ModelBased_Env_GridWorld.py              # 环境：网格世界 v1（确定性策略）
+├── 📓 01.2.ModelBased_ValueIteration.ipynb          # 实验：值迭代
+├── 📓 01.3.ModelBased_PolicyIteration.ipynb         # 实验：策略迭代与截断策略评估
 │
 ├── 📄 02.ModelFree_MonteCarlo.md                    # 笔记（二）：蒙特卡洛
-├── 🐍 02.1.ModelFree_Env_GridWorldV2.py             # 网格世界 v2（随机策略 + 轨迹采样）
-├── 📓 02.2.ModelFree_MC_Basic.ipynb                 # MC Basic
-├── 📓 02.3.ModelFree_MC_ExploringStarts.ipynb       # MC Exploring Starts
-├── 📓 02.4.ModelFree_MC_EpsilonGreedy.ipynb         # MC ε-Greedy 与增量更新改进版
+├── 🐍 02.1.ModelFree_Env_GridWorldV2.py             # 环境：网格世界 v2（随机策略 + 轨迹采样）
+├── 📓 02.2.ModelFree_MC_Basic.ipynb                 # 实验：MC Basic
+├── 📓 02.3.ModelFree_MC_ExploringStarts.ipynb       # 实验：MC Exploring Starts
+├── 📓 02.4.ModelFree_MC_EpsilonGreedy.ipynb         # 实验：MC ε-Greedy 与增量更新改进版
 │
 ├── 📄 03.ModelFree_TemporalDifference.md            # 笔记（三）：随机近似与时序差分
-├── 📓 03.1.RobbinsMonro.ipynb                       # Robbins-Monro 算法
-├── 📓 03.2.ModelFree_TD.ipynb                       # TD(0) 价值估计与策略更新
-├── 📓 03.3.ModelFree_SARSA.ipynb                    # SARSA
-├── 📓 03.4.ModelFree_ExpectedSARSA.ipynb            # Expected SARSA
-├── 📓 03.5.ModelFree_NStepSARSA.ipynb               # n-step SARSA
-├── 📓 03.6.ModelFree_QLearningOnPolicy.ipynb        # Q-learning（在线）
-├── 📓 03.7.ModelFree_QLearningOffPolicy.ipynb       # Q-learning（离线 + 经验回放）
+├── 📓 03.1.RobbinsMonro.ipynb                       # 实验：Robbins-Monro 算法
+├── 📓 03.2.ModelFree_TD.ipynb                       # 实验：TD(0) 价值估计与策略更新
+├── 📓 03.3.ModelFree_SARSA.ipynb                    # 实验：SARSA
+├── 📓 03.4.ModelFree_ExpectedSARSA.ipynb            # 实验：Expected SARSA
+├── 📓 03.5.ModelFree_NStepSARSA.ipynb               # 实验：n-step SARSA
+├── 📓 03.6.ModelFree_QLearningOnPolicy.ipynb        # 实验：Q-learning（在线）
+├── 📓 03.7.ModelFree_QLearningOffPolicy.ipynb       # 实验：Q-learning（离线 + 经验回放）
 │
 ├── 📄 04.ModelFree_TDWithValueFunctionApproximation.md    # 笔记（四）：值函数近似
-├── 🐍 04.0.ModelFree_Util_Draw.py                   # 状态价值与策略绘图
-├── 🐍 04.0.ModelFree_Util_ExperienceReplayBuffer.py # 经验回放池
-├── 🐍 04.1.ModelFree_Env_GridWorldV3.py             # 网格世界 v3（终止标志）
-├── 🐍 04.1.ModelFree_Env_GridWorldV4.py             # 网格世界 v4（reset / step 接口）
-├── 📓 04.2.ModelFree_ValueFunctionApproximationWithNN_TD.ipynb # TD 拟合状态价值
-├── 📓 04.3.ModelFree_ValueFunctionApproximationWithNN_ExpPool_TD.ipynb # SARSA 拟合动作价值
-├── 📓 04.4.ModelFree_DQN_GridWorld.ipynb            # DQN：网格世界
-├── 📓 04.5.ModelFree_DQN_CartPole.ipynb             # DQN：CartPole
+├── 🐍 04.0.ModelFree_Util_Draw.py                   # 工具：状态价值与策略绘图
+├── 🐍 04.0.ModelFree_Util_ExperienceReplayBuffer.py # 工具：经验回放池
+├── 🐍 04.1.ModelFree_Env_GridWorldV3.py             # 环境：网格世界 v3（终止标志）
+├── 🐍 04.1.ModelFree_Env_GridWorldV4.py             # 环境：网格世界 v4（reset / step 接口）
+├── 📓 04.2.ModelFree_ValueFunctionApproximationWithNN_TD.ipynb # 实验：TD 拟合状态价值
+├── 📓 04.3.ModelFree_ValueFunctionApproximationWithNN_ExpPool_TD.ipynb # 实验：SARSA 拟合动作价值
+├── 📓 04.4.ModelFree_DQN_GridWorld.ipynb            # 实验：DQN：网格世界
+├── 📓 04.5.ModelFree_DQN_CartPole.ipynb             # 实验：DQN：CartPole
 │
 ├── 📄 05.ModelFree_PolicyGradient.md                # 笔记（五）：策略梯度与 Actor-Critic
-├── 🐍 05.0.ModelFree_Util_Draw.py                   # 价值与动作概率绘图
-├── 🐍 05.0.ModelFree_Util_Excel.py                  # 超参数与结果图写入 Excel
-├── 🐍 05.1.ModelFree_Env_GridWorldV5.py             # 网格世界 v5（坐标状态 + 4/5 动作）
-├── 📓 05.2.ModelFree_REINFORCE_Tabular_EpsilonGreedy.ipynb # 表格 REINFORCE：ε-greedy
-├── 📓 05.3.ModelFree_REINFORCE_Tabular_Softmax.ipynb # 表格 REINFORCE：softmax
-├── 📓 05.4.ModelFree_REINFORCE_CartPole.ipynb       # 神经网络 REINFORCE：CartPole
-├── 📓 05.5.ModelFree_A2C_Tabular.ipynb              # 表格 A2C
+├── 🐍 05.0.ModelFree_Util_Draw.py                   # 工具：价值与动作概率绘图
+├── 🐍 05.0.ModelFree_Util_Excel.py                  # 工具：超参数与结果图写入 Excel
+├── 🐍 05.1.ModelFree_Env_GridWorldV5.py             # 环境：网格世界 v5（坐标状态 + 4/5 动作）
+├── 📓 05.2.ModelFree_REINFORCE_Tabular_EpsilonGreedy.ipynb # 实验：表格 REINFORCE：ε-greedy
+├── 📓 05.3.ModelFree_REINFORCE_Tabular_Softmax.ipynb # 实验：表格 REINFORCE：softmax
+├── 📓 05.4.ModelFree_REINFORCE_CartPole.ipynb       # 实验：神经网络 REINFORCE：CartPole
+├── 📓 05.5.ModelFree_A2C_Tabular.ipynb              # 实验：表格 A2C
 │
 ├── 📄 06.ModelFree_PPO_GRPO.md                      # 笔记（六）：PPO 与 GRPO
-├── 🐍 06.0.ModelFree_Util_Draw.py                   # 价值与策略绘图
-├── 🐍 06.1.ModelFree_Env_GridWorldV6.py             # 网格世界 v6
-├── 📓 06.2.ModelFree_PPO_MC.ipynb                   # PPO-Clip：网格世界
-├── 📓 06.3.ModelFree_GRPO_Qwen.ipynb                # GRPO：Qwen 数学推理微调
+├── 🐍 06.0.ModelFree_Util_Draw.py                   # 工具：价值与策略绘图
+├── 🐍 06.1.ModelFree_Env_GridWorldV6.py             # 环境：网格世界 v6
+├── 📓 06.2.ModelFree_PPO_MC.ipynb                   # 实验：PPO-Clip：网格世界
+├── 📓 06.3.ModelFree_GRPO_Qwen.ipynb                # 实验：GRPO：Qwen 数学推理微调
 │
 ├── 📂 output/                                       # 已生成的实验结果
 │   ├── 04.5.ModelFree_DQN_CartPole/                 # CartPole 演示动图
