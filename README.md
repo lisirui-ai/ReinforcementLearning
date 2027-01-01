@@ -250,44 +250,21 @@ ReinforcementLearning/
 > 笔记：`06.ModelFree_PPO_GRPO.md`
 >
 > 用新旧策略的**概率比**校正旧样本，并用**裁剪**限制更新动力，使同一批数据可以训练多轮。
-
-#### 06.2 PPO-Clip：网格世界
-
-> **Actor-Critic 结构的 PPO**
->
-> 代码：`06.2.ModelFree_PPO_MC.ipynb`
 >
 > ---
 
-| 章节 | 内容 |
+| 代码 | 内容 |
 | --- | --- |
-| 网络结构 | 策略网络（Actor）+ 价值网络（Critic） |
-| 优势估计 | 蒙特卡洛回报减价值： $A_t=G_t-v(s_t;w)$ |
-| 损失设计 | 裁剪替代目标 + 熵正则 · 价值损失 |
-| 训练流程 | 状态独热编码 · 轨迹收集 · 小批量多轮更新 · 回报折线图 |
+| `06.2` PPO-Clip（网格世界） | Actor-Critic 网络 · 蒙特卡洛回报估计优势 · 裁剪目标 + 熵正则 |
+| `06.3` GRPO（数学推理微调） | Qwen2.5-1.5B-Instruct · GSM8K · 组内相对优势 · KL 惩罚 |
 
-#### 06.3 GRPO：Qwen2.5-1.5B-Instruct 数学推理微调
-
-> **组内相对优势**
+> **裁剪替代目标**
 >
-> 代码：`06.3.ModelFree_GRPO_Qwen.ipynb`
+> $$
+> L(\theta)=\mathbb{E}\Big[\min\big(r(\theta)A,\quad\mathrm{clip}(r(\theta),1-\epsilon,1+\epsilon)A\big)\Big]
+> $$
 >
-> 不训练价值网络，对同一个提示采样多条回答，用**组内奖励标准化**得到优势，同时用 **KL 惩罚**约束模型不偏离参考模型太远。
->
-> ---
-
-| 章节 | 内容 |
-| --- | --- |
-| 数据准备 | 从 ModelScope 下载 GSM8K · 构建系统提示 · 提取标准答案 |
-| 奖励函数 | 答案正确性奖励 + 格式标签奖励 |
-| 从零实现 GRPO | 对数概率计算 · 组采样 · GRPO 损失 · 训练循环 |
-| 训练与评估 | 单 GPU 训练 · 微调前后准确率对比 · 模型保存与推理 |
-
-> **单 GPU 实测结果**
->
-> 在 $30$ 道评估题上，准确率从微调前的 $23.33\%$ （7/30）提高到微调后的 $60.00\%$ （18/30）。评估题数量较少，该结果只用于观察训练效果。
->
-> 参考教程：[theLMbook · GRPO](https://github.com/aburkov/theLMbook/blob/main/GRPO_Qwen_0_5_Instruct.ipynb)
+> 其中 $r(\theta)$ 是新旧策略的概率比， $A$ 是优势， $\epsilon$ 是裁剪参数。PPO 用价值网络估计优势，GRPO 用同一提示下多条回答的奖励计算优势。
 
 ---
 
