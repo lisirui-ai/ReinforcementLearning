@@ -21,78 +21,77 @@
 
 ## 📋 目录
 
-- [一、项目概览](#一-项目概览)
-- [二、目录结构](#二-目录结构)
-- [三、笔记与 Notebook 介绍](#三-笔记与-notebook-介绍)
-- [四、环境与数据](#四-环境与数据)
-- [五、学习路径](#五-学习路径)
-- [六、环境依赖](#六️-环境依赖)
-- [七、快速开始](#七-快速开始)
-- [八、License](#八-license)
+- [项目概览](#-项目概览)
+- [目录结构](#-目录结构)
+- [Notebook 介绍](#-notebook-介绍)
+- [数据集与环境](#-数据集与环境)
+- [学习路径](#-学习路径)
+- [环境依赖](#️-环境依赖)
+- [快速开始](#-快速开始)
 
 ---
 
-## 一、🗺 项目概览
+## 🗺 项目概览
 
 | #   | 笔记 | 核心技术 | 亮点 |
 | --- | --- | --- | --- |
 | 01 | [有模型方法](01.ModelBased_ValueAndBellman.md) | MDP · 贝尔曼公式 · 贝尔曼最优公式 · 值迭代 · 策略迭代 · 截断策略迭代 | 从零实现网格世界，用已知模型直接规划最优策略 |
-| 02 | [蒙特卡洛](02.ModelFree_MonteCarlo.md) | 大数定律 · MC Basic · Exploring Starts · $\varepsilon$-Greedy | 三个算法逐步递进，从有模型过渡到无模型 |
+| 02 | [蒙特卡洛](02.ModelFree_MonteCarlo.md) | 大数定律 · MC Basic · Exploring Starts · ε-Greedy | 三个算法逐步递进，从有模型过渡到无模型 |
 | 03 | [时序差分](03.ModelFree_TemporalDifference.md) | Robbins-Monro · TD(0) · SARSA · Expected SARSA · n-step SARSA · Q-learning | 从随机近似推到 TD，对比同策略与异策略、在线与离线 |
 | 04 | [值函数近似](04.ModelFree_TDWithValueFunctionApproximation.md) | 神经网络拟合价值 · 经验回放 · 目标网络 · DQN | 从表格过渡到网络，DQN 覆盖网格世界与 CartPole |
-| 05 | [策略梯度](05.ModelFree_PolicyGradient.md) | 策略梯度定理 · REINFORCE · 基线 · Actor-Critic · A2C | 表格 $\varepsilon$-greedy、表格 softmax、神经网络三种 REINFORCE 对照 |
+| 05 | [策略梯度](05.ModelFree_PolicyGradient.md) | 策略梯度定理 · REINFORCE · 基线 · Actor-Critic · A2C | 表格 ε-greedy、表格 softmax、神经网络三种 REINFORCE 对照 |
 | 06 | [PPO 与 GRPO](06.ModelFree_PPO_GRPO.md) | 重要性采样 · PPO-Clip · 组相对优势 · KL 惩罚 · GSM8K | 从网格世界的 PPO 到大语言模型数学推理微调 |
 
 ---
 
-## 二、📁 目录结构
+## 📁 目录结构
 
 ```
 ReinforcementLearning/
 ├── 📄 01.ModelBased_ValueAndBellman.md              # 笔记（一）：有模型方法
 ├── 🐍 01.1.ModelBased_Env_GridWorld.py              # 网格世界 v1（确定性策略）
-├── 📓 01.2.ModelBased_ValueIteration.ipynb
-├── 📓 01.3.ModelBased_PolicyIteration.ipynb
+├── 📓 01.2.ModelBased_ValueIteration.ipynb          # 值迭代
+├── 📓 01.3.ModelBased_PolicyIteration.ipynb         # 策略迭代与截断策略评估
 │
 ├── 📄 02.ModelFree_MonteCarlo.md                    # 笔记（二）：蒙特卡洛
 ├── 🐍 02.1.ModelFree_Env_GridWorldV2.py             # 网格世界 v2（随机策略 + 轨迹采样）
-├── 📓 02.2.ModelFree_MC_Basic.ipynb
-├── 📓 02.3.ModelFree_MC_ExploringStarts.ipynb
-├── 📓 02.4.ModelFree_MC_EpsilonGreedy.ipynb
+├── 📓 02.2.ModelFree_MC_Basic.ipynb                 # MC Basic
+├── 📓 02.3.ModelFree_MC_ExploringStarts.ipynb       # MC Exploring Starts
+├── 📓 02.4.ModelFree_MC_EpsilonGreedy.ipynb         # MC ε-Greedy 与增量更新改进版
 │
 ├── 📄 03.ModelFree_TemporalDifference.md            # 笔记（三）：随机近似与时序差分
-├── 📓 03.1.RobbinsMonro.ipynb
-├── 📓 03.2.ModelFree_TD.ipynb
-├── 📓 03.3.ModelFree_SARSA.ipynb
-├── 📓 03.4.ModelFree_ExpectedSARSA.ipynb
-├── 📓 03.5.ModelFree_NStepSARSA.ipynb
-├── 📓 03.6.ModelFree_QLearningOnPolicy.ipynb
-├── 📓 03.7.ModelFree_QLearningOffPolicy.ipynb
+├── 📓 03.1.RobbinsMonro.ipynb                       # Robbins-Monro 算法
+├── 📓 03.2.ModelFree_TD.ipynb                       # TD(0) 价值估计与策略更新
+├── 📓 03.3.ModelFree_SARSA.ipynb                    # SARSA
+├── 📓 03.4.ModelFree_ExpectedSARSA.ipynb            # Expected SARSA
+├── 📓 03.5.ModelFree_NStepSARSA.ipynb               # n-step SARSA
+├── 📓 03.6.ModelFree_QLearningOnPolicy.ipynb        # Q-learning（在线）
+├── 📓 03.7.ModelFree_QLearningOffPolicy.ipynb       # Q-learning（离线 + 经验回放）
 │
 ├── 📄 04.ModelFree_TDWithValueFunctionApproximation.md    # 笔记（四）：值函数近似
 ├── 🐍 04.0.ModelFree_Util_Draw.py                   # 状态价值与策略绘图
 ├── 🐍 04.0.ModelFree_Util_ExperienceReplayBuffer.py # 经验回放池
 ├── 🐍 04.1.ModelFree_Env_GridWorldV3.py             # 网格世界 v3（终止标志）
 ├── 🐍 04.1.ModelFree_Env_GridWorldV4.py             # 网格世界 v4（reset / step 接口）
-├── 📓 04.2.ModelFree_ValueFunctionApproximationWithNN_TD.ipynb
-├── 📓 04.3.ModelFree_ValueFunctionApproximationWithNN_ExpPool_TD.ipynb
-├── 📓 04.4.ModelFree_DQN_GridWorld.ipynb
-├── 📓 04.5.ModelFree_DQN_CartPole.ipynb
+├── 📓 04.2.ModelFree_ValueFunctionApproximationWithNN_TD.ipynb # TD 拟合状态价值
+├── 📓 04.3.ModelFree_ValueFunctionApproximationWithNN_ExpPool_TD.ipynb # SARSA 拟合动作价值
+├── 📓 04.4.ModelFree_DQN_GridWorld.ipynb            # DQN：网格世界
+├── 📓 04.5.ModelFree_DQN_CartPole.ipynb             # DQN：CartPole
 │
 ├── 📄 05.ModelFree_PolicyGradient.md                # 笔记（五）：策略梯度与 Actor-Critic
 ├── 🐍 05.0.ModelFree_Util_Draw.py                   # 价值与动作概率绘图
 ├── 🐍 05.0.ModelFree_Util_Excel.py                  # 超参数与结果图写入 Excel
 ├── 🐍 05.1.ModelFree_Env_GridWorldV5.py             # 网格世界 v5（坐标状态 + 4/5 动作）
-├── 📓 05.2.ModelFree_REINFORCE_Tabular_EpsilonGreedy.ipynb
-├── 📓 05.3.ModelFree_REINFORCE_Tabular_Softmax.ipynb
-├── 📓 05.4.ModelFree_REINFORCE_CartPole.ipynb
-├── 📓 05.5.ModelFree_A2C_Tabular.ipynb
+├── 📓 05.2.ModelFree_REINFORCE_Tabular_EpsilonGreedy.ipynb # 表格 REINFORCE：ε-greedy
+├── 📓 05.3.ModelFree_REINFORCE_Tabular_Softmax.ipynb # 表格 REINFORCE：softmax
+├── 📓 05.4.ModelFree_REINFORCE_CartPole.ipynb       # 神经网络 REINFORCE：CartPole
+├── 📓 05.5.ModelFree_A2C_Tabular.ipynb              # 表格 A2C
 │
 ├── 📄 06.ModelFree_PPO_GRPO.md                      # 笔记（六）：PPO 与 GRPO
 ├── 🐍 06.0.ModelFree_Util_Draw.py                   # 价值与策略绘图
 ├── 🐍 06.1.ModelFree_Env_GridWorldV6.py             # 网格世界 v6
-├── 📓 06.2.ModelFree_PPO_MC.ipynb
-├── 📓 06.3.ModelFree_GRPO_Qwen.ipynb
+├── 📓 06.2.ModelFree_PPO_MC.ipynb                   # PPO-Clip：网格世界
+├── 📓 06.3.ModelFree_GRPO_Qwen.ipynb                # GRPO：Qwen 数学推理微调
 │
 ├── 📂 output/                                       # 已生成的实验结果
 │   ├── 04.5.ModelFree_DQN_CartPole/                 # CartPole 演示动图
@@ -108,13 +107,13 @@ ReinforcementLearning/
 
 ---
 
-## 三、📚 笔记与 Notebook 介绍
+## 📚 Notebook 介绍
 
-### 3.1 有模型方法：价值函数与贝尔曼方程
+### 01. 有模型方法：价值函数与贝尔曼方程
 
-> `01.ModelBased_ValueAndBellman.md`
+> 笔记：`01.ModelBased_ValueAndBellman.md`
 
-环境的转移概率 $p(s'\mid s,a)$ 与奖励概率 $p(r\mid s,a)$ 已知时，直接用公式迭代求解最优策略。笔记依次讲解基本概念、状态价值与动作价值、贝尔曼公式、贝尔曼最优公式，以及值迭代与策略迭代。
+环境的转移概率 `p(s'|s,a)` 与奖励概率 `p(r|s,a)` 已知时，直接用公式迭代求解**最优策略**。笔记依次讲解基本概念、状态价值与动作价值、贝尔曼公式、贝尔曼最优公式，以及值迭代与策略迭代。
 
 | 代码 | 内容 |
 | --- | --- |
@@ -122,31 +121,31 @@ ReinforcementLearning/
 | `01.2` 值迭代 | 基于贝尔曼最优公式迭代更新价值与策略 |
 | `01.3` 策略迭代 | 策略评估与策略改进交替进行 · 截断策略评估版本 |
 
-> **贝尔曼最优公式** · $v(s)=\max_{\pi}\sum_a\pi(a\mid s)q(s,a)$ ，右端是压缩映射，因此从任意初值反复迭代都会收敛到唯一解 $v^{\ast}$。
+> **贝尔曼最优公式** · `v(s) = max_π Σ_a π(a|s) q(s,a)`，右端是压缩映射，因此从任意初值反复迭代都会收敛到唯一解 `v*`。
 
 ---
 
-### 3.2 无模型方法：蒙特卡洛
+### 02. 无模型方法：蒙特卡洛
 
-> `02.ModelFree_MonteCarlo.md`
+> 笔记：`02.ModelFree_MonteCarlo.md`
 
-模型未知时，与环境交互采样轨迹，用回报的样本平均估计动作价值 $q_\pi(s,a)$。
+模型未知时，与环境交互采样轨迹，用回报的**样本平均**估计动作价值 `q_π(s,a)`。
 
 | 代码 | 内容 |
 | --- | --- |
 | `02.2` MC Basic | Exploring Starts + Initial-visit · 把策略迭代中的模型换成采样 |
 | `02.3` MC Exploring Starts | Every-visit 与 First-visit 两种实现 · 提高数据利用率 |
-| `02.4` MC $\varepsilon$-Greedy | 用软策略取代 Exploring Starts · 回合制增量更新改进版 |
+| `02.4` MC ε-Greedy | 用软策略取代 Exploring Starts · 回合制增量更新改进版 |
 
-> **蒙特卡洛估计** · $q_\pi(s,a)=\mathbb{E}[G_t\mid S_t=s,A_t=a]$ ，样本足够多时，由大数定律可用回报的平均值逼近期望。
+> **蒙特卡洛估计** · `q_π(s,a) = E[G_t | S_t=s, A_t=a]`，样本足够多时，由大数定律可用回报的平均值逼近期望。
 
 ---
 
-### 3.3 随机近似与时序差分
+### 03. 随机近似与时序差分
 
-> `03.ModelFree_TemporalDifference.md`
+> 笔记：`03.ModelFree_TemporalDifference.md`
 
-从迭代均值估计与 Robbins-Monro 算法出发，过渡到每走一步就能更新的时序差分方法。
+从迭代均值估计与 **Robbins-Monro** 算法出发，过渡到每走一步就能更新的**时序差分**方法。
 
 | 代码 | 内容 |
 | --- | --- |
@@ -154,24 +153,24 @@ ReinforcementLearning/
 | `03.2` TD(0) | 状态价值估计 · 由状态价值推导动作价值并更新策略 |
 | `03.3` SARSA | 同策略在线控制 |
 | `03.4` Expected SARSA | 对下一动作按策略求期望 |
-| `03.5` n-step SARSA | $n=1$ 是 SARSA， $n\to\infty$ 就是蒙特卡洛 |
-| `03.6` Q-learning（在线） | 行为策略为当前的 $arepsilon$-greedy 策略，边采样边更新 |
+| `03.5` n-step SARSA | n=1 是 SARSA，n→∞ 就是蒙特卡洛 |
+| `03.6` Q-learning（在线） | 行为策略为当前的 ε-greedy 策略，边采样边更新 |
 | `03.7` Q-learning（离线） | 均匀随机行为策略预先采样 · 经验回放 · 贪心目标策略 |
 
-> **TD 算法的统一形式** · 新估计 $\leftarrow$ 当前估计 $-\alpha\times$（当前估计 $-$ TD 目标），各算法的差别几乎只在 TD 目标的写法。
+> **TD 算法的统一形式** · `新估计 ← 当前估计 − α × (当前估计 − TD 目标)`，各算法的差别几乎只在 TD 目标的写法。
 
 ---
 
-### 3.4 值函数近似与 DQN
+### 04. 值函数近似与 DQN
 
-> `04.ModelFree_TDWithValueFunctionApproximation.md`
+> 笔记：`04.ModelFree_TDWithValueFunctionApproximation.md`
 
-用带参数 $w$ 的函数代替表格，解决状态太多存不下、未访问状态无法泛化的问题。
+用带参数 `w` 的函数代替表格，解决状态太多存不下、未访问状态无法泛化的问题。
 
 | 代码 | 内容 |
 | --- | --- |
-| `04.2` TD + 神经网络 | 经验回放 + TD 目标拟合状态价值 $\hat v(s,w)$ |
-| `04.3` SARSA + 神经网络 | 经验回放 + SARSA 目标拟合动作价值 $\hat q(s,a,w)$ |
+| `04.2` TD + 神经网络 | 经验回放 + TD 目标拟合状态价值 |
+| `04.3` SARSA + 神经网络 | 经验回放 + SARSA 目标拟合动作价值 |
 | `04.4` DQN（网格世界） | Q 网络 · 经验回放 · 目标网络 · 价值与策略可视化 |
 | `04.5` DQN（CartPole） | `CartPole-v0` 连续状态控制 · 回报曲线 · 录制小车演示 |
 
@@ -179,45 +178,45 @@ ReinforcementLearning/
 
 ---
 
-### 3.5 策略梯度与 Actor-Critic
+### 05. 策略梯度与 Actor-Critic
 
-> `05.ModelFree_PolicyGradient.md`
+> 笔记：`05.ModelFree_PolicyGradient.md`
 
-直接用参数 $\theta$ 表示策略 $\pi(a\mid s;\theta)$ ，通过梯度上升最大化期望回报。
+直接用参数 `θ` 表示策略 `π(a|s;θ)`，通过**梯度上升**最大化期望回报。
 
 | 代码 | 内容 |
 | --- | --- |
-| `05.2` 表格 REINFORCE | 概率表当参数 · $\varepsilon$-greedy · 把 $\nabla\ln\pi$ 简化为 $1$ |
+| `05.2` 表格 REINFORCE | 概率表当参数 · ε-greedy · 把 `∇ln π` 简化为 1 |
 | `05.3` 表格 REINFORCE | softmax 偏好 · 手写 softmax 梯度 |
 | `05.4` 神经网络 REINFORCE | CartPole · `log_prob` 反向传播 · 模型保存与视频录制 |
 | `05.5` 表格 A2C | 表格 Actor + 表格 Critic · 用 TD 误差作优势 |
 
-> **更新权重的演进** · REINFORCE 用回报 $G_t$ ，带基线版本用 $G_t-b(s_t)$ ，QAC 用 Critic 估计的 $q(s_t,a_t;w)$ ，A2C 用 TD 误差 $\delta_t$。
+> **更新权重的演进** · REINFORCE 用回报 `G_t`，带基线版本用 `G_t − b(s_t)`，QAC 用 Critic 估计的 `q(s_t,a_t;w)`，A2C 用 TD 误差 `δ_t`。
 
 ---
 
-### 3.6 PPO 与 GRPO
+### 06. PPO 与 GRPO
 
-> `06.ModelFree_PPO_GRPO.md`
+> 笔记：`06.ModelFree_PPO_GRPO.md`
 
-用新旧策略的概率比校正旧样本，并用裁剪限制更新动力，使同一批数据可以训练多轮。
+用新旧策略的**概率比**校正旧样本，并用**裁剪**限制更新动力，使同一批数据可以训练多轮。
 
-#### 3.6.1 PPO-Clip：网格世界
+#### 06.2 PPO-Clip：网格世界
 
 > `06.2.ModelFree_PPO_MC.ipynb`
 
-| 模块 | 内容 |
+| 章节 | 内容 |
 | --- | --- |
 | 网络结构 | 策略网络（Actor）+ 价值网络（Critic） |
-| 优势估计 | 蒙特卡洛回报减价值： $A_t=G_t-v(s_t;w)$ |
+| 优势估计 | 蒙特卡洛回报减价值：`A_t = G_t − v(s_t;w)` |
 | 损失设计 | 裁剪替代目标 + 熵正则 · 价值损失 |
 | 训练流程 | 状态独热编码 · 轨迹收集 · 小批量多轮更新 · 回报折线图 |
 
-#### 3.6.2 GRPO：Qwen2.5-1.5B-Instruct 数学推理微调
+#### 06.3 GRPO：Qwen2.5-1.5B-Instruct 数学推理微调
 
 > `06.3.ModelFree_GRPO_Qwen.ipynb`
 
-不训练价值网络，对同一个提示采样多条回答，用组内奖励标准化得到优势，同时用 KL 惩罚约束模型不偏离参考模型太远。
+不训练价值网络，对同一个提示采样多条回答，用**组内奖励标准化**得到优势，同时用 **KL 惩罚**约束模型不偏离参考模型太远。
 
 | 章节 | 内容 |
 | --- | --- |
@@ -226,29 +225,25 @@ ReinforcementLearning/
 | 从零实现 GRPO | 对数概率计算 · 组采样 · GRPO 损失 · 训练循环 |
 | 训练与评估 | 单 GPU 训练 · 微调前后准确率对比 · 模型保存与推理 |
 
-> **单 GPU 实测结果** · 在 $30$ 道评估题上，准确率从微调前的 $23.33\%$ （7/30）提高到微调后的 $60.00\%$ （18/30）。评估题数量较少，该结果只用于观察训练效果。
+> **单 GPU 实测结果** · 在 30 道评估题上，准确率从微调前的 23.33%（7/30）提高到微调后的 60.00%（18/30）。评估题数量较少，该结果只用于观察训练效果。
 >
-> 本 Notebook 改编自 [theLMbook 的 GRPO 教程](https://github.com/aburkov/theLMbook/blob/main/GRPO_Qwen_0_5_Instruct.ipynb)。
+> 参考教程：[theLMbook · GRPO](https://github.com/aburkov/theLMbook/blob/main/GRPO_Qwen_0_5_Instruct.ipynb)
 
 ---
 
-## 四、🗃 环境与数据
+## 🗃 数据集与环境
 
-### 4.1 网格世界
+**网格世界** · 自行实现的 5×5 网格环境
 
-> **网格世界环境** · 主要实验使用自行实现的 $5\times5$ 网格世界，`.` 为普通格，`#` 为禁止格，`T` 为目标格。奖励数值与动作个数随 Notebook 的设置而不同。
->
-> ```
-> .....
-> .##..
-> ..#..
-> .#T#.
-> .#...
-> ```
+主要实验使用该环境，`.` 为普通格，`#` 为禁止格，`T` 为目标格。奖励数值与动作个数随 Notebook 的设置而不同。
 
-> **环境版本演进** · 各版本随算法需要逐步扩展。
->
-> ---
+```
+.....
+.##..
+..#..
+.#T#.
+.#...
+```
 
 | 版本 | 主要变化 | 使用者 |
 | --- | --- | --- |
@@ -259,21 +254,30 @@ ReinforcementLearning/
 | v5 | 状态改为（行, 列）坐标，动作个数可选 4 或 5 | `05.2`、`05.3`、`05.5` |
 | v6 | 可设置踏入禁止格即终止回合，随机地图也支持 `reset` / `step` | `06.2` |
 
-### 4.2 CartPole 与 GSM8K
+---
 
-> **外部环境、数据集与模型** · 均无需手动下载数据文件。
->
-> ---
+**CartPole-v0** · 小车倒立摆控制环境
 
-| 名称 | 类型 | 获取方式 | 用途 |
-| --- | --- | --- | --- |
-| `CartPole-v0` | 控制环境 | 随 `gymnasium` 安装 | `04.5`、`05.4` |
-| GSM8K（`AI-ModelScope/gsm8k`） | 小学数学应用题数据集 | 运行时从 ModelScope 下载 | `06.3` |
-| `Qwen/Qwen2.5-1.5B-Instruct` | 大语言模型 | 运行时从 ModelScope 下载 | `06.3` |
+| 属性 | 详情 |
+| --- | --- |
+| 任务 | 左右推动小车，让杆保持直立（单回合最多 200 步） |
+| 获取方式 | **随依赖安装** · 由 `gymnasium` 提供，无需手动下载 |
+| 用途 | Notebook 04.5 DQN · Notebook 05.4 REINFORCE |
 
 ---
 
-## 五、🛤 学习路径
+**GSM8K** · 小学数学应用题数据集
+
+| 属性 | 详情 |
+| --- | --- |
+| 任务 | 输入数学应用题 → 输出推理过程与最终答案 |
+| 数据规模 | 共约 8.5K 题 |
+| 获取方式 | **自动下载** · 运行 Notebook 06.3 时从 ModelScope（`AI-ModelScope/gsm8k`）下载 |
+| 用途 | Notebook 06.3 GRPO 微调 `Qwen/Qwen2.5-1.5B-Instruct` |
+
+---
+
+## 🛤 学习路径
 
 ```
 有模型层
@@ -298,33 +302,31 @@ ReinforcementLearning/
 
 ---
 
-## 六、⚙️ 环境依赖
+## ⚙️ 环境依赖
 
-> **两套环境** · `01` 至 `06.2` 共用本地环境； `06.3` 需要带 NVIDIA GPU 的独立环境。以下只列直接依赖。
+> **说明**：项目包含两套环境，`01` 至 `06.2` 共用本地环境，`06.3` 需要带 NVIDIA GPU 的独立环境。以下只列直接依赖。
 
-### 6.1 Notebook 01 至 06.2
-
-**核心依赖** · Python 3.14.5
+**Notebook 01 至 06.2** · Python 3.14.5
 
 | 包名 | 版本 | 用途 |
 | --- | --- | --- |
 | `numpy` | 2.4.6 | 价值表、策略矩阵等数值计算 |
-| `scipy` | 1.17.1 | softmax 计算（`05.3`、`06.2`） |
+| `scipy` | 1.17.1 | softmax 计算（Notebook 05.3 / 06.2） |
 | `matplotlib` | 3.10.9 | 价值曲面、热力图与回报曲线 |
 | `tqdm` | 4.68.2 | 训练进度条 |
-| `torch` | 2.12.0+cu132 | 神经网络与自动求导（`04`、`05.4`、`06.2`） |
-| `gymnasium` | 1.4.0 | CartPole 环境（`04.5`、`05.4`） |
+| `torch` | 2.12.0+cu132 | 神经网络与自动求导（CUDA 13.2） |
+| `gymnasium` | 1.4.0 | CartPole 环境（Notebook 04.5 / 05.4） |
 | `pygame-ce` | 2.5.8 | CartPole 画面渲染 |
 | `moviepy` | 2.2.1 | 录制演示视频 |
-| `gym` | 0.25.2 | `06.2` 中导入 |
-| `openpyxl` | 3.1.5 | 实验结果写入 Excel（`05.2`、`05.3`、`05.5`） |
+| `gym` | 0.25.2 | Notebook 06.2 中导入 |
+| `openpyxl` | 3.1.5 | 实验结果写入 Excel（Notebook 05.2 / 05.3 / 05.5） |
 | `pillow` | 11.3.0 | 读取结果图尺寸 |
 | `ipython` | 9.14.0 | Notebook 输出清理与视频展示 |
 | `jupyter` | 1.1.1 | 运行 Notebook |
 
-### 6.2 Notebook 06.3
+---
 
-**运行环境** · Linux + NVIDIA GPU · Python 3.10.12（取自 Notebook 元数据）
+**Notebook 06.3**（GRPO + Qwen2.5-1.5B-Instruct） · Linux + NVIDIA GPU · Python 3.10.12
 
 | 包名 | 用途 |
 | --- | --- |
@@ -337,15 +339,13 @@ ReinforcementLearning/
 
 ---
 
-## 七、🚀 快速开始
+## 🚀 快速开始
 
 **1. 克隆仓库**
 
 ```bash
-# 通过 SSH 把远程仓库克隆到当前目录
-$ git clone git@github.com:lisirui-ai/ReinforcementLearning.git
-# 进入项目根目录
-$ cd ReinforcementLearning
+git clone git@github.com:lisirui-ai/ReinforcementLearning.git
+cd ReinforcementLearning
 ```
 
 **2. 安装依赖（按需选择）**
@@ -353,40 +353,33 @@ $ cd ReinforcementLearning
 Notebook 01 至 06.2：
 
 ```bash
-# 安装 CUDA 13.2 版 PyTorch，--index-url 指定 PyTorch 官方 wheel 源
-$ pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cu132
-# 安装数值计算与绘图依赖，== 用于固定版本
-$ pip install numpy==2.4.6 scipy==1.17.1 matplotlib==3.10.9 tqdm==4.68.2
-# 安装强化学习环境，以及 CartPole 渲染和录制视频的依赖
-$ pip install gymnasium==1.4.0 gym==0.25.2 pygame-ce==2.5.8 moviepy==2.2.1
-# 安装结果导出与 Notebook 运行依赖
-$ pip install openpyxl==3.1.5 pillow==11.3.0 ipython==9.14.0 jupyter==1.1.1
+# torch 的 CUDA wheel 托管于 PyTorch 官方源，需用 --index-url 指定
+pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/cu132
+pip install numpy==2.4.6 scipy==1.17.1 matplotlib==3.10.9 tqdm==4.68.2
+pip install gymnasium==1.4.0 gym==0.25.2 pygame-ce==2.5.8 moviepy==2.2.1
+pip install openpyxl==3.1.5 pillow==11.3.0 ipython==9.14.0 jupyter==1.1.1
 ```
 
 Notebook 06.3（建议使用独立的 conda 环境）：
 
 ```bash
-# 新建名为 grpo 的虚拟环境，-n 指定环境名，python=3.10 指定 Python 版本
-$ conda create -n grpo python=3.10
-# 激活该环境，之后的包都安装到这个环境中
-$ conda activate grpo
-# 安装 GRPO 训练依赖与 Jupyter
-$ pip install torch transformers datasets accelerate modelscope numpy jupyter
+conda create -n grpo python=3.10
+conda activate grpo
+pip install torch transformers datasets accelerate modelscope numpy jupyter
 ```
 
-> ⚠️ **版本提示** · `torch` 如需 CPU 版本或其他 CUDA 版本，请参考 [PyTorch 官方安装指南](https://pytorch.org/get-started/locally/)替换。 `06.3` 的命令未固定版本，新版本的接口可能与代码编写时不同。
+> ⚠️ `torch` 如需 CPU 版本或其他 CUDA 版本，请参考 [PyTorch 官方安装指南](https://pytorch.org/get-started/locally/) 替换。`06.3` 的命令未固定版本，新版本的接口可能与代码编写时不同。
 
 **3. 启动 Jupyter**
 
 ```bash
-# 在项目根目录启动，Notebook 按相对路径加载同目录的 .py 模块并写入 output/
-$ jupyter notebook
+jupyter notebook
 ```
 
-按编号顺序打开笔记与 Notebook 开始学习即可。
+请在项目根目录启动（Notebook 按相对路径加载 `.py` 模块并写入 `output/`），按编号顺序打开笔记与 Notebook 开始学习即可。
 
 ---
 
-## 八、📄 License
+## 📄 License
 
 [MIT](LICENSE) © 2026
